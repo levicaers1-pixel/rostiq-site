@@ -25,7 +25,7 @@ const pngs = [];
 for (const [prefix, size] of Object.entries(SIZES)) {
   for (const lang of LANGS) {
     const context = await browser.newContext({ ...size, locale: { nl: "nl-BE", fr: "fr-BE", en: "en-GB" }[lang], serviceWorkers: "block" });
-    await context.addInitScript(l => { try { localStorage.setItem("lang", l); localStorage.setItem("theme", "light"); localStorage.setItem("pushLater", String(Date.now())); } catch {} }, lang);
+    await context.addInitScript(l => { try { localStorage.setItem("lang", l); localStorage.setItem("theme", "dark"); localStorage.setItem("pushLater", String(Date.now())); } catch {} }, lang);
     for (const sport of SPORTS) {
       const page = await context.newPage();
       await page.goto(`https://app.rostiq.be/?demo=${sport}&shot`, { waitUntil: "networkidle" });
